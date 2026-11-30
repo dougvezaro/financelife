@@ -1841,6 +1841,49 @@
   .login-cartao .lp-cadastro { width: 100%; min-height: 46px; }
   .login-cartao .lp-voltar { display: block; margin: 12px auto 0; }
 
+
+    /* Página Resumo do mês */
+    .rmp { max-width: 860px; margin: 0 auto; }
+    .rmp-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .rmp-nav .seta { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+    .rmp-nav h3 { margin: 0; font-size: 1.15rem; min-width: 150px; text-align: center; }
+    .rmp-nav .rmp-hoje { margin-left: auto; }
+    .rmp-topo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .rmp-card { box-shadow: var(--sombra); background: var(--superficie); border: 1px solid var(--borda); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .rmp-card > span { font-size: .8rem; color: var(--suave); }
+    .rmp-card > b { font-size: 1.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rmp-card > small { font-size: .72rem; color: var(--suave); line-height: 1.3; }
+    .rmp-prog { margin: 12px 0 4px; }
+    .rmp-prog-txt { display: flex; justify-content: space-between; font-size: .85rem; gap: 8px; flex-wrap: wrap; }
+    .rmp-barra { height: 8px; border-radius: 99px; background: color-mix(in srgb, currentColor 12%, transparent); overflow: hidden; margin-top: 6px; }
+    .rmp-barra > span { display: block; height: 100%; background: var(--receita); border-radius: 99px; }
+    .rmp-sec { margin: 18px 0 8px; font-size: .95rem; }
+    .rmp-bloco { background: var(--superficie); border: 1px solid var(--borda); border-radius: 14px; margin-bottom: 8px; overflow: hidden; }
+    .rmp-bloco > summary { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; list-style: none; }
+    .rmp-bloco > summary::-webkit-details-marker { display: none; }
+    .rmp-bl-ic { font-size: 1.2rem; }
+    .rmp-bl-tit { flex: 1; display: flex; flex-direction: column; font-weight: 600; min-width: 0; }
+    .rmp-bl-tit small { font-weight: 400; font-size: .75rem; color: var(--suave); }
+    .rmp-bl-tot { white-space: nowrap; }
+    .rmp-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--borda); }
+    .rmp-li { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--borda-suave); }
+    .rmp-li:last-child { border-bottom: 0; }
+    .rmp-li.feito .rmp-li-txt b { opacity: .7; }
+    .rmp-li-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: none; border: 0; padding: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+    .rmp-li-txt[data-rmp-cartao] { flex-direction: row; align-items: center; gap: 10px; }
+    .rmp-li-txt:disabled { cursor: default; opacity: 1; }
+    .rmp-li-txt b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+    .rmp-li-col { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+    .rmp-li-txt .uso { font-size: .75rem; }
+    .rmp-li-fim { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .rmp-cor { width: 30px; height: 20px; border-radius: 4px; flex: none; }
+    .rmp-selo { display: inline-block; font-size: .68rem; padding: 1px 7px; border-radius: 99px; font-weight: 600; vertical-align: 1px; }
+    .rmp-selo.ok { background: var(--receita-suave); color: var(--receita); }
+    .rmp-selo.pend { background: var(--pendente-suave); color: var(--pendente); }
+    .rmp-selo.prev { background: var(--info-suave); color: var(--info); }
+    .rmp-selo.atraso { background: var(--despesa-suave); color: var(--despesa); }
+    .rmp-rodape { margin: 14px 0 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    @media (max-width: 520px) { .rmp-topo { grid-template-columns: 1fr; gap: 6px; } .rmp-card { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 8px; padding: 8px 12px; } .rmp-card > small { grid-column: 1 / -1; } .rmp-card > b { font-size: 1.05rem; } .rmp-li { flex-wrap: wrap; } .rmp-li-fim { margin-left: auto; } }
 </style>
 </head>
 <body>
@@ -1853,7 +1896,7 @@
     <button type="button" class="bi-mais" id="biNovo" aria-label="Anotar gasto ou entrada"><i class="ico-ph" data-ico="plus"></i></button>
     <button type="button" class="bi-aba" data-bi="abaRec" data-modulo="recorrencias"><i class="bi-ic ico-ph" data-ico="repeat"></i>Fixas</button>
     <button type="button" class="bi-aba" data-bi="abaCartoes" data-modulo="cartoes"><i class="bi-ic ico-ph" data-ico="card"></i>Cartões</button>
-    <button type="button" class="bi-aba" data-bi="abaMetas"><i class="bi-ic ico-ph" data-ico="target"></i>Metas</button>
+    <button type="button" class="bi-aba" data-bi="abaResumo"><i class="bi-ic ico-ph" data-ico="receipt"></i>Resumo</button>
     <button type="button" class="bi-aba" data-bi="abaListas"><i class="bi-ic ico-ph" data-ico="sliders"></i>Ajustes</button>
   </div>
 </nav>
@@ -1934,6 +1977,7 @@
     <div class="abas-grupo" role="presentation">Dia a dia</div>
     <button type="button" role="tab" class="aba ativa" id="tabHoje" data-aba="abaHoje" aria-controls="abaHoje" aria-selected="true">Hoje</button>
     <button type="button" role="tab" class="aba" id="tabLanc" data-aba="abaLanc" aria-controls="abaLanc" aria-selected="false">Lançamentos</button>
+    <button type="button" role="tab" class="aba" id="tabResumo" data-aba="abaResumo" aria-controls="abaResumo" aria-selected="false">Resumo do mês</button>
     <button type="button" role="tab" class="aba" id="tabMetas" data-aba="abaMetas" aria-controls="abaMetas" aria-selected="false">Metas</button>
     <button type="button" role="tab" class="aba" id="tabObr" data-aba="abaObr" aria-controls="abaObr" aria-selected="false">Obrigações</button>
     <button type="button" role="tab" class="aba" id="tabOrc" data-aba="abaOrc" aria-controls="abaOrc" aria-selected="false">Orçamento</button>
@@ -2581,6 +2625,17 @@
   <div id="listaAtivosCad"></div>
  </div>
 
+ <div id="abaResumo" role="tabpanel" aria-labelledby="tabResumo" hidden>
+  <section class="rmp">
+   <div class="rmp-nav">
+    <button type="button" class="seta" id="rmpAnt" aria-label="Mês anterior">‹</button>
+    <h3 id="rmpMes">—</h3>
+    <button type="button" class="seta" id="rmpProx" aria-label="Próximo mês">›</button>
+    <button type="button" class="btn link rmp-hoje" id="rmpHoje" hidden>Ir para o mês atual</button>
+   </div>
+   <div id="rmpCorpo"></div>
+  </section>
+ </div>
  <div id="abaMetas" role="tabpanel" aria-labelledby="tabMetas" hidden>
   <section class="fat-secao">
    <div class="fat-titulo"><div><h3>Metas</h3><span class="uso">Junte dinheiro para seus objetivos: reserva de emergência, viagem, um carro. Anote quanto guardou e acompanhe quanto falta. O que você guarda aqui não entra no Entrou e Saiu do mês.</span></div>
@@ -4659,6 +4714,7 @@
     renderSeguranca();
     renderMvp();
     renderMetas();
+    renderResumoPagina();
     if (modoSimples()) {
       renderUltimoBackup(); renderFixasMvp(); if (!nuvemOcupada) renderNuvem();
       var protegidoAgora = !!protecao;
@@ -8156,7 +8212,7 @@
      fica escondido (os dados continuam no arquivo e voltam a aparecer quando o módulo for ligado).
      Para ver tudo (testes ou uso avançado): localStorage 'controle-financeiro-nivel' = 7. */
   /* Versão do app: atualize a cada entrega (o sw.js usa o mesmo número no nome do cache). */
-  var VERSAO_APP = { numero: '49', data: '2026-11-24', novidade: 'contas variáveis entram na previsão pela média dos últimos 3 meses' };
+  var VERSAO_APP = { numero: '50', data: '2026-11-30', novidade: 'nova página Resumo do mês: faturas, contas e entradas do mês com o que já foi pago e o que falta' };
   var CHAVE_VERSAO_VISTA = 'controle-financeiro-versao-vista';
   function textoVersao() { return 'Versão ' + VERSAO_APP.numero + ' · atualizada em ' + dataBR(VERSAO_APP.data) + '.'; }
   /* Procurar atualização: confere se há internet, apaga só a cópia do app (código e ícones; os dados
@@ -8235,7 +8291,7 @@
     if (modoSimples()) {
       // Ordem do menu no modo simples: o dia a dia primeiro.
       var depois = $('tabLanc');
-      ['tabRec', 'tabCartoes', 'tabMetas'].forEach(function (id) { var t = $(id); if (t && depois && t.parentNode === depois.parentNode) { depois.after(t); depois = t; } });
+      ['tabResumo', 'tabRec', 'tabCartoes', 'tabMetas'].forEach(function (id) { var t = $(id); if (t && depois && t.parentNode === depois.parentNode) { depois.after(t); depois = t; } });
     }
     var grupo = null, visiveis = 0;
     Array.prototype.forEach.call(document.querySelectorAll('.lateral .abas > *'), function (n) {
@@ -8383,7 +8439,7 @@
   /* Ícones do menu lateral (só visual: o texto do botão continua o mesmo). */
   var ICONES_ABA = { abaHoje: 'home', abaLanc: 'list', abaRec: 'repeat', abaCartoes: 'card', abaListas: 'sliders', abaSeguranca: 'lock',
     abaObr: 'clock', abaOrc: 'gauge', abaContas: 'landmark', abaLimites: 'shield', abaDash: 'pie', abaTend: 'trending', abaPessoas: 'users',
-    abaCadContas: 'banknote', abaGuia: 'book-open', abaMetas: 'target' };
+    abaCadContas: 'banknote', abaGuia: 'book-open', abaMetas: 'target', abaResumo: 'receipt' };
   function iconesLateral() {
     Array.prototype.forEach.call(document.querySelectorAll('.lateral .aba[data-aba]'), function (b) {
       var n = ICONES_ABA[b.getAttribute('data-aba')];
@@ -8529,10 +8585,11 @@
   /* Contas fixas previstas de meses futuros (ainda não viraram lançamento). Entram na previsão do mês:
      no Entrou/Saiu e, se não forem no cartão, no “A pagar”. No cartão, contam no mês em que a fatura vence. */
   function fixasPrevistas(mes) {
-    if (!modoSimples() || !moduloAtivo('recorrencias') || mes <= mesAtual()) return [];
+    if (!modoSimples() || !moduloAtivo('recorrencias') || mes < mesAtual()) return [];
     var out = [], atual = mesAtual();
     estado.ocorrencias.forEach(function (o) {
-      if (o.status !== 'prevista' || o.lancamentoId || o.competencia <= atual || o.valorEstimado === null) return;
+      // Do mês atual em diante: o que ainda não foi lançado (no mês atual, as variáveis aguardando o valor real)
+      if (o.status !== 'prevista' || o.lancamentoId || o.competencia < atual || o.valorEstimado === null) return;
       var r = recorrenciaPorId(o.regraId);
       if (!r || !r.ativo) return;
       var cart = r.tipo === 'despesa' && r.cartaoId && moduloAtivo('cartoes') ? cartaoPorId(r.cartaoId) : null;
@@ -8565,7 +8622,7 @@
         });
         return;
       }
-      if (String(l.data).slice(0, 7) !== mes) return;
+      if (String(l.data).slice(0, 7) !== mes || l.status === 'Cancelado') return;
       var v = centavos(l.valor);
       if (l.tipo === 'receita') t.entrou += v;
       else if (l.tipo === 'despesa') { t.saiu += v; var c = l.categoria || 'Sem categoria'; t.cats[c] = (t.cats[c] || 0) + v; }
@@ -8574,9 +8631,141 @@
     });
     return t;
   }
+  /* ================= Página “Resumo do mês” =================
+     Tudo o que entra e sai no mês, agrupado: faturas de cartão (uma linha por cartão), contas fixas,
+     outros gastos e entradas — com o que já foi pago/recebido e o que falta. Usa os mesmos critérios
+     do card do mês (compras no cartão contam no mês em que a fatura vence). */
+  var resumoMes = null;
+  function dadosResumoMes(mes) {
+    var hoje = hojeISO(), d = { cartoes: [], fixas: [], outros: [], entradas: [] };
+    var ocPorLanc = {};
+    estado.ocorrencias.forEach(function (o) { if (o.lancamentoId) ocPorLanc[o.lancamentoId] = o; });
+    var prev = fixasPrevistas(mes);
+    // Cartões: faturas que vencem no mês + fixas previstas que caem nelas
+    estado.cartoes.forEach(function (c) {
+      var fs = moduloAtivo('cartoes') ? faturasDoCartao(c.id).filter(function (f) { return f.venc && f.venc.slice(0, 7) === mes; }) : [];
+      var pv = prev.filter(function (p) { return p.tipo === 'despesa' && p.cartao && p.cartao.id === c.id; });
+      var total = 0, pago = 0, aberto = 0, venc = '', fech = '', nItens = 0;
+      fs.forEach(function (f) { total += f.total; pago += f.pago; aberto += f.aberto; venc = venc || f.venc; fech = fech || f.fechamento; nItens += f.itens.length; });
+      var previsto = pv.reduce(function (a, p) { return a + p.centavos; }, 0);
+      if (!fs.length && !pv.length) return;
+      if (!venc && pv.length) { venc = pv[0].venc; fech = fechamentoDaFatura(venc, c); }
+      var situ = aberto + previsto <= 0 && pago > 0 ? 'paga' : fech && fech < hoje ? 'fechada' : 'aberta';
+      d.cartoes.push({ c: c, venc: venc, fech: fech, total: total + previsto, pago: pago, falta: aberto + previsto, previsto: previsto, nItens: nItens + pv.length, situ: situ, pagavel: aberto > 0 });
+    });
+    // Lançamentos do mês fora do cartão
+    estado.lancamentos.forEach(function (l) {
+      if (String(l.data).slice(0, 7) !== mes || l.status === 'Cancelado' || ehCompraCartao(l)) return;
+      if (l.tipo !== 'despesa' && l.tipo !== 'receita') return;
+      var v = Math.abs(centavos(l.valor)), ok = l.status === 'Pago' || l.status === 'Recebido';
+      var it = { l: l, desc: l.descricao, data: l.data, valor: v, ok: ok, cat: l.categoria, meio: l.meioPagamento, oc: ocPorLanc[l.id] || null };
+      if (l.tipo === 'receita') d.entradas.push(it); else (it.oc ? d.fixas : d.outros).push(it);
+    });
+    // Fixas ainda não lançadas (estimativa)
+    prev.forEach(function (p) {
+      if (p.tipo === 'despesa' && p.cartao) return;
+      var it = { o: p.o, r: p.r, desc: p.r.descricao, data: p.data, valor: p.centavos, ok: false, prevista: true, variavel: p.r.comportamento === 'variavel', cat: p.r.categoria };
+      if (p.tipo === 'receita') d.entradas.push(it); else d.fixas.push(it);
+    });
+    // Variáveis do mês sem estimativa nenhuma (aguardando valor): aparecem sem somar
+    estado.ocorrencias.forEach(function (o) {
+      if (o.status !== 'prevista' || o.lancamentoId || o.valorEstimado !== null || o.competencia !== mes || mes < mesAtual()) return;
+      var r = recorrenciaPorId(o.regraId); if (!r || !r.ativo) return;
+      if (r.tipo === 'despesa' && r.cartaoId && moduloAtivo('cartoes') && cartaoPorId(r.cartaoId)) return;
+      (r.tipo === 'receita' ? d.entradas : d.fixas).push({ o: o, r: r, desc: r.descricao, data: o.vencimento, valor: 0, ok: false, prevista: true, semValor: true, variavel: true, cat: r.categoria });
+    });
+    [d.fixas, d.outros, d.entradas].forEach(function (g) { g.sort(function (a, b) { return (a.ok - b.ok) || (a.data < b.data ? -1 : a.data > b.data ? 1 : 0); }); });
+    d.cartoes.sort(function (a, b) { return a.venc < b.venc ? -1 : 1; });
+    var soma = function (g, campo) { return g.reduce(function (a, x) { return a + (campo === 'ok' ? (x.ok ? x.valor : 0) : campo === 'falta' ? (x.ok ? 0 : x.valor) : x.valor); }, 0); };
+    d.tot = {
+      entrou: soma(d.entradas), recebido: soma(d.entradas, 'ok'), aReceber: soma(d.entradas, 'falta'),
+      saiu: d.cartoes.reduce(function (a, x) { return a + x.total; }, 0) + soma(d.fixas) + soma(d.outros),
+      pago: d.cartoes.reduce(function (a, x) { return a + x.pago; }, 0) + soma(d.fixas, 'ok') + soma(d.outros, 'ok'),
+      aPagar: d.cartoes.reduce(function (a, x) { return a + x.falta; }, 0) + soma(d.fixas, 'falta') + soma(d.outros, 'falta')
+    };
+    return d;
+  }
+  function renderResumoPagina() {
+    var corpo = $('rmpCorpo'); if (!corpo) return;
+    if (!resumoMes) resumoMes = mesVisao || mesAtual();
+    var mes = resumoMes, d = dadosResumoMes(mes), t = d.tot, hoje = hojeISO();
+    var rot = rotuloMes(mes, true);
+    $('rmpMes').textContent = rot.charAt(0).toUpperCase() + rot.slice(1);
+    $('rmpHoje').hidden = mes === mesAtual();
+    var m = function (c) { return moeda(c / 100); };
+    var saldoFim = t.entrou - t.saiu, saldoHoje = t.recebido - t.pago;
+    var pctPago = t.saiu ? Math.round(t.pago * 100 / t.saiu) : 0;
+    function selo(it) {
+      if (it.ok) return el('span', { class: 'rmp-selo ok' }, it.l && it.l.tipo === 'receita' ? 'Recebido' : 'Pago');
+      if (it.semValor) return el('span', { class: 'rmp-selo pend' }, 'aguardando valor');
+      if (it.prevista) return el('span', { class: 'rmp-selo prev' }, it.variavel ? 'estimada' : 'prevista');
+      var rec = (it.l && it.l.tipo === 'receita') || (it.r && it.r.tipo === 'receita');
+      if (it.data < hoje) return el('span', { class: 'rmp-selo atraso' }, rec ? 'atrasado' : 'atrasada');
+      return el('span', { class: 'rmp-selo pend' }, rec ? 'a receber' : 'a pagar');
+    }
+    function linha(it, receita) {
+      var acao = null;
+      if (it.l && !it.ok && usaCaixaPagLanc(it.l) && podePagar(it.l)) acao = el('button', { type: 'button', class: 'btn pequeno primario', 'data-rmp-pagar': it.l.id }, receita ? 'Recebi' : 'Paguei');
+      else if (it.prevista && it.o) acao = el('button', { type: 'button', class: 'btn pequeno', 'data-hoje-lancar': it.o.id }, it.variavel ? 'Informar valor' : 'Lançar');
+      return el('li', { class: 'rmp-li' + (it.ok ? ' feito' : '') },
+        el('button', { type: 'button', class: 'rmp-li-txt', 'data-rmp-abrir': it.l ? it.l.id : '', disabled: it.l ? null : '' },
+          el('b', null, it.desc), el('span', { class: 'uso' }, dataBR(it.data) + (it.cat ? ' · ' + it.cat : '') + (it.meio ? ' · ' + it.meio : '') + ' ', selo(it))),
+        el('span', { class: 'rmp-li-fim' }, el('b', { class: receita ? 'rm-pos' : '' }, it.semValor ? 'a definir' : (it.prevista && it.variavel ? '~' : '') + m(it.valor)), acao));
+    }
+    function bloco(titulo, ico, itens, receita, vazio) {
+      var tot = itens.reduce(function (a, x) { return a + x.valor; }, 0), feito = itens.reduce(function (a, x) { return a + (x.ok ? x.valor : 0); }, 0);
+      var det = el('details', { class: 'rmp-bloco', open: '' },
+        el('summary', null, el('span', { class: 'rmp-bl-ic', 'aria-hidden': 'true' }, ico), el('span', { class: 'rmp-bl-tit' }, titulo, el('small', null, itens.length ? (receita ? 'recebido ' : 'pago ') + m(feito) + ' · falta ' + m(tot - feito) : vazio)),
+          el('b', { class: 'rmp-bl-tot' + (receita ? ' rm-pos' : '') }, m(tot))));
+      if (itens.length) det.append(el('ul', { class: 'rmp-lista' }, itens.map(function (x) { return linha(x, receita); })));
+      return det;
+    }
+    var cartBloco = el('details', { class: 'rmp-bloco', open: '' }, el('summary', null, el('span', { class: 'rmp-bl-ic', 'aria-hidden': 'true' }, '💳'),
+      el('span', { class: 'rmp-bl-tit' }, 'Faturas de cartão', el('small', null, d.cartoes.length ? 'pago ' + m(d.cartoes.reduce(function (a, x) { return a + x.pago; }, 0)) + ' · falta ' + m(d.cartoes.reduce(function (a, x) { return a + x.falta; }, 0)) : 'Nenhuma fatura vence neste mês')),
+      el('b', { class: 'rmp-bl-tot' }, m(d.cartoes.reduce(function (a, x) { return a + x.total; }, 0)))));
+    if (d.cartoes.length) cartBloco.append(el('ul', { class: 'rmp-lista' }, d.cartoes.map(function (x) {
+      var st = x.situ === 'paga' ? el('span', { class: 'rmp-selo ok' }, 'Paga') : x.situ === 'fechada' ? el('span', { class: 'rmp-selo ' + (x.venc < hoje ? 'atraso' : 'pend') }, x.venc < hoje ? 'venceu' : 'fechada') : el('span', { class: 'rmp-selo prev' }, 'aberta');
+      return el('li', { class: 'rmp-li' + (x.situ === 'paga' ? ' feito' : '') },
+        el('button', { type: 'button', class: 'rmp-li-txt', 'data-rmp-cartao': x.c.id + '|' + x.venc },
+          el('span', { class: 'rmp-cor', style: estiloPlastico(x.c), 'aria-hidden': 'true' }),
+          el('span', { class: 'rmp-li-col' }, el('b', null, x.c.nome), el('span', { class: 'uso' }, 'vence ' + dataBR(x.venc) + ' · ' + plural(x.nItens, 'compra', 'compras') + (x.pago > 0 && x.falta > 0 ? ' · pago ' + m(x.pago) : '') + (x.previsto ? ' · inclui ' + m(x.previsto) + ' previsto' : '') + ' ', st))),
+        el('span', { class: 'rmp-li-fim' }, el('b', null, m(x.total)), x.pagavel ? el('button', { type: 'button', class: 'btn pequeno primario', 'data-mvp-pagar': x.c.id + '|' + x.venc }, 'Pagar') : null));
+    })));
+    corpo.replaceChildren(
+      el('div', { class: 'rmp-topo' },
+        el('div', { class: 'rmp-card' }, el('span', null, 'Entrou'), el('b', { class: 'rm-pos' }, m(t.entrou)), el('small', null, 'recebido ' + m(t.recebido) + (t.aReceber ? ' · a receber ' + m(t.aReceber) : ''))),
+        el('div', { class: 'rmp-card' }, el('span', null, 'Saiu'), el('b', { class: 'rm-neg' }, m(t.saiu)), el('small', null, 'pago ' + m(t.pago) + ' · falta ' + m(t.aPagar))),
+        el('div', { class: 'rmp-card rmp-saldo' }, el('span', null, 'Saldo'), el('b', { class: saldoFim < 0 ? 'rm-neg' : 'rm-pos' }, m(saldoFim)),
+          el('small', null, 'no fim do mês · hoje ' + m(saldoHoje)))),
+      el('div', { class: 'rmp-prog' }, el('div', { class: 'rmp-prog-txt' }, el('span', null, 'Já pago ', el('b', null, m(t.pago))), el('span', null, 'Falta pagar ', el('b', null, m(t.aPagar)))),
+        el('div', { class: 'rmp-barra', title: pctPago + '% pago' }, el('span', { style: 'width:' + pctPago + '%' }))),
+      el('h4', { class: 'rmp-sec' }, 'O que pagar neste mês'),
+      cartBloco,
+      bloco('Contas fixas', '🔁', d.fixas, false, 'Nenhuma conta fixa neste mês'),
+      bloco('Outros gastos', '🧾', d.outros, false, 'Nenhum outro gasto neste mês'),
+      el('h4', { class: 'rmp-sec' }, 'O que entra neste mês'),
+      bloco('Entradas', '💰', d.entradas, true, 'Nenhuma entrada neste mês'),
+      el('div', { class: 'rmp-rodape' }, el('button', { type: 'button', class: 'btn', 'data-rmp-cat': '1' }, 'Ver por categoria'),
+        el('p', { class: 'uso' }, 'Compras no cartão contam no mês em que a fatura vence. Contas fixas ainda não lançadas entram pela previsão (as variáveis, pela média).')));
+  }
+  function abrirResumoPagina(mes) { resumoMes = mes || mesVisao || mesAtual(); mostrarAba('abaResumo'); renderResumoPagina(); window.scrollTo(0, 0); }
+  function ligarEventosResumo() {
+    $('rmpAnt').addEventListener('click', function () { resumoMes = somarMesYM(resumoMes || mesAtual(), -1); renderResumoPagina(); });
+    $('rmpProx').addEventListener('click', function () { resumoMes = somarMesYM(resumoMes || mesAtual(), 1); renderResumoPagina(); });
+    $('rmpHoje').addEventListener('click', function () { resumoMes = mesAtual(); renderResumoPagina(); });
+    $('rmpCorpo').addEventListener('click', function (e) {
+      var q;
+      if ((q = e.target.closest('[data-rmp-pagar]'))) { var l = lancamentoPorId(q.getAttribute('data-rmp-pagar')); if (l) marcarPagoRapido(l); return; }
+      if ((q = e.target.closest('[data-hoje-lancar]'))) { var oc = estado.ocorrencias.filter(function (x) { return x.id === q.getAttribute('data-hoje-lancar'); })[0]; if (oc) lancarOcorrencia(oc); return; }
+      if ((q = e.target.closest('[data-mvp-pagar]'))) { var pp = q.getAttribute('data-mvp-pagar').split('|'); abrirPagamentoFatura(pp[0], pp[1]); return; }
+      if ((q = e.target.closest('[data-rmp-cartao]'))) { var cc = q.getAttribute('data-rmp-cartao').split('|'); faturaVista[cc[0]] = cc[1]; comprasAbertas[cc[0]] = true; filtroCart.cartao = cc[0]; mostrarAba('abaCartoes'); render(); return; }
+      if ((q = e.target.closest('[data-rmp-abrir]'))) { var la = lancamentoPorId(q.getAttribute('data-rmp-abrir')); if (la) abrirForm(la); return; }
+      if (e.target.closest('[data-rmp-cat]')) abrirResumoMes('tudo', resumoMes);
+    });
+  }
   /* ---- Resumo do mês: tocar em Entrou, Saiu ou Sobrou abre o que compõe cada número ---- */
-  function abrirResumoMes(foco) {
-    var t = totaisDoMes(mesVisao), rot = rotuloMes(mesVisao, true), sobra = t.entrou - t.saiu;
+  function abrirResumoMes(foco, mesR) {
+    var mesM = mesR || mesVisao, t = totaisDoMes(mesM), rot = rotuloMes(mesM, true), sobra = t.entrou - t.saiu;
     var estado2 = { aba: foco === 'entrou' ? 'receita' : foco === 'saiu' ? 'despesa' : 'tudo' };
     var corpo = el('div', { class: 'rm' });
     function linhaItem(i) {
@@ -9122,7 +9311,7 @@
       if (e.target.closest('.olho')) return;
       var b = e.target.closest('[data-mes-resumo]'); if (!b) return;
       if (e.type === 'keydown') { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); }
-      abrirResumoMes(b.getAttribute('data-mes-resumo'));
+      abrirResumoPagina(mesVisao);
     }
     $('barraMes').addEventListener('click', abrirDoCard);
     $('barraMes').addEventListener('keydown', abrirDoCard);
@@ -12051,6 +12240,7 @@
   ligarEventosPag();
   ligarEventosMvp3();
   ligarEventosMetas();
+  ligarEventosResumo();
   ligarCoresCartao();
   ligarOrcSimples();
   ligarCamposMoeda();
