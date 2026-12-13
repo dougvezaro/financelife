@@ -1884,6 +1884,31 @@
     .rmp-selo.atraso { background: var(--despesa-suave); color: var(--despesa); }
     .rmp-rodape { margin: 14px 0 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
     @media (max-width: 520px) { .rmp-topo { grid-template-columns: 1fr; gap: 6px; } .rmp-card { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 8px; padding: 8px 12px; } .rmp-card > small { grid-column: 1 / -1; } .rmp-card > b { font-size: 1.05rem; } .rmp-li { flex-wrap: wrap; } .rmp-li-fim { margin-left: auto; } }
+
+    /* Assinaturas para cancelar */
+    .assin-resumo { background: var(--superficie); border: 1px solid var(--borda); border-radius: 14px; padding: 10px 14px; margin: 10px 0 12px; display: grid; gap: 4px; font-size: .92rem; box-shadow: var(--sombra); }
+    .assin-atalho { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--sup-2); border: 1px dashed var(--borda); border-radius: 12px; padding: 8px 12px; margin: 4px 0 12px; font-size: .88rem; color: var(--texto-2); }
+    .assin-atalho svg { width: 16px; height: 16px; vertical-align: -3px; }
+    .assin-sug { margin: 6px 0 14px; }
+    .assin-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .assin-grupo { background: var(--superficie); border: 1px solid var(--borda); border-radius: 14px; margin-bottom: 10px; overflow: hidden; box-shadow: var(--sombra); }
+    .assin-grupo > summary { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; cursor: pointer; font-weight: 600; list-style: none; border-left: 4px solid var(--borda); }
+    .assin-grupo > summary::-webkit-details-marker { display: none; }
+    .assin-grupo > summary small { font-weight: 400; color: var(--suave); }
+    .assin-grupo.g-cancelar > summary { border-left-color: var(--despesa); }
+    .assin-grupo.g-avaliar > summary { border-left-color: var(--pendente-forte); }
+    .assin-grupo.g-cancelada > summary { border-left-color: var(--receita); }
+    .assin-grupo.g-cancelada > summary b { color: var(--receita); }
+    .assin-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--borda-suave); }
+    .assin-item { padding: 10px 14px; border-bottom: 1px solid var(--borda-suave); display: flex; flex-direction: column; gap: 4px; }
+    .assin-item:last-child { border-bottom: 0; }
+    .assin-topo { display: flex; justify-content: space-between; gap: 4px 10px; align-items: baseline; flex-wrap: wrap; }
+    .assin-nome { overflow: hidden; text-overflow: ellipsis; }
+    .assin-valor { white-space: nowrap; font-weight: 600; }
+    .assin-item.s-cancelada .assin-nome { text-decoration: line-through; opacity: .75; }
+    .assin-obs { font-size: .82rem; color: var(--texto-2); }
+    .assin-atraso { color: var(--despesa); }
+    .assin-acoes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -1979,6 +2004,7 @@
     <button type="button" role="tab" class="aba" id="tabLanc" data-aba="abaLanc" aria-controls="abaLanc" aria-selected="false">Lançamentos</button>
     <button type="button" role="tab" class="aba" id="tabResumo" data-aba="abaResumo" aria-controls="abaResumo" aria-selected="false">Resumo do mês</button>
     <button type="button" role="tab" class="aba" id="tabMetas" data-aba="abaMetas" aria-controls="abaMetas" aria-selected="false">Metas</button>
+    <button type="button" role="tab" class="aba" id="tabAssin" data-aba="abaAssin" aria-controls="abaAssin" aria-selected="false">Assinaturas</button>
     <button type="button" role="tab" class="aba" id="tabObr" data-aba="abaObr" aria-controls="abaObr" aria-selected="false">Obrigações</button>
     <button type="button" role="tab" class="aba" id="tabOrc" data-aba="abaOrc" aria-controls="abaOrc" aria-selected="false">Orçamento</button>
     <button type="button" role="tab" class="aba" id="tabContas" data-aba="abaContas" aria-controls="abaContas" aria-selected="false">Saldos e faturas</button>
@@ -2533,6 +2559,7 @@
    <div class="fat-titulo"><div><h3>Contas fixas</h3><span class="uso">Cadastre uma vez e o app lança todo mês. Valor fixo entra sozinho como <b>A pagar</b> no começo do mês; valor variável (luz, água) entra na previsão pela média dos últimos 3 meses, e o app pede o valor real perto do vencimento. Entradas fixas, como salário, entram no dia.</span></div>
     <button type="button" class="btn primario" id="btnNovaFixa">+ Nova conta fixa</button></div>
    <div class="fixas-resumo" id="fixasResumo"></div>
+   <div class="assin-atalho" id="fixasAssinAtalho"></div>
    <div id="fixasLista"></div>
   </section>
   <section class="painel dash-filtros">
@@ -2634,6 +2661,15 @@
     <button type="button" class="btn link rmp-hoje" id="rmpHoje" hidden>Ir para o mês atual</button>
    </div>
    <div id="rmpCorpo"></div>
+  </section>
+ </div>
+ <div id="abaAssin" role="tabpanel" aria-labelledby="tabAssin" hidden>
+  <section class="fat-secao">
+   <div class="fat-titulo"><div><h3>Assinaturas para cancelar</h3><span class="uso">Liste o que você paga e talvez não precise mais. Decida com calma: marque “Vou cancelar”, depois “Já cancelei”, e veja quanto economiza por mês e por ano.</span></div>
+    <button type="button" class="btn primario" data-assin-acao="nova">+ Adicionar</button></div>
+   <div id="assinResumo" class="assin-resumo" hidden></div>
+   <div id="assinSugestoes" class="assin-sug" hidden></div>
+   <div id="assinLista"></div>
   </section>
  </div>
  <div id="abaMetas" role="tabpanel" aria-labelledby="tabMetas" hidden>
@@ -3002,7 +3038,7 @@
   // v5: orçamento mensal por categoria.
   var VERSAO_FORMATO = 6; // v6: categorias de receita separadas, cheque especial nas contas e “outros limites”
   var NATUREZAS = { fixa: 'Fixa', variavel: 'Variável' };
-  var ENTIDADES_V3 = ['pessoas', 'contas', 'pagamentos', 'ajustes', 'conciliacoes', 'recorrencias', 'ocorrencias', 'ativos', 'limites', 'metas'];
+  var ENTIDADES_V3 = ['pessoas', 'contas', 'pagamentos', 'ajustes', 'conciliacoes', 'recorrencias', 'ocorrencias', 'ativos', 'limites', 'metas', 'assinaturas'];
   var TIPOS_CONTA = ['Conta corrente', 'Poupança', 'Dinheiro em espécie', 'Outra disponibilidade'];
   var TIPOS_LIMITE = ['Empréstimo pré-aprovado', 'Crédito consignado', 'Limite de financiamento', 'Cartão de loja', 'Crédito com garantia', 'Outro'];
   var TIPOS_ATIVO = ['Investimento', 'Aplicação financeira', 'Previdência', 'Imóvel', 'Veículo', 'Outro'];
@@ -3058,7 +3094,7 @@
     fontes: FONTES_PADRAO.slice(),
     cartoes: [],
     pessoas: [], contas: [], pagamentos: [], ajustes: [], conciliacoes: [], limites: [],
-    recorrencias: [], ocorrencias: [], ativos: [], metas: [],
+    recorrencias: [], ocorrencias: [], ativos: [], metas: [], assinaturas: [],
     naturezaCategorias: {}, // categoria → 'fixa' | 'variavel' (padrão para lançamentos sem natureza própria)
     orcamentos: {},         // categoria → limite mensal (R$), consolidado da família
     salvoEm: null
@@ -3498,10 +3534,23 @@
     });
     return resultado(limpo, erros);
   }
+  function validarAssinatura(a) {
+    var limpo = {
+      id: idOu(a.id, 'x'), nome: texto(a.nome, 60), valor: Number(a.valor), periodo: a.periodo === 'anual' ? 'anual' : 'mensal',
+      regraId: texto(a.regraId, 60), situacao: ['avaliar', 'cancelar', 'cancelada', 'manter'].indexOf(a.situacao) >= 0 ? a.situacao : 'avaliar',
+      prazo: texto(a.prazo, 10), obs: texto(a.obs, 120), criadoEm: texto(a.criadoEm, 30) || new Date().toISOString(), canceladaEm: texto(a.canceladaEm, 10)
+    }, erros = {};
+    if (!limpo.nome) erros.nome = 'Informe o nome.';
+    if (!isFinite(limpo.valor) || limpo.valor <= 0 || limpo.valor > 1e9) erros.valor = 'Informe o valor (ex.: 39,90).';
+    else limpo.valor = dinheiro(limpo.valor);
+    if (limpo.prazo && !dataValida(limpo.prazo)) erros.prazo = 'Data inválida.';
+    if (limpo.canceladaEm && !dataValida(limpo.canceladaEm)) limpo.canceladaEm = '';
+    return resultado(limpo, erros);
+  }
   var VALIDADORES_V3 = { pessoas: validarPessoa, contas: validarConta, pagamentos: validarPagamento, ajustes: validarAjuste,
-    conciliacoes: validarConciliacao, recorrencias: validarRecorrencia, ocorrencias: validarOcorrencia, ativos: validarAtivo, limites: validarLimite, metas: validarMeta };
+    conciliacoes: validarConciliacao, recorrencias: validarRecorrencia, ocorrencias: validarOcorrencia, ativos: validarAtivo, limites: validarLimite, metas: validarMeta, assinaturas: validarAssinatura };
   var NOMES_V3 = { pessoas: 'Pessoa', contas: 'Conta', pagamentos: 'Pagamento', ajustes: 'Ajuste', conciliacoes: 'Conciliação',
-    recorrencias: 'Recorrência', ocorrencias: 'Ocorrência', ativos: 'Ativo', limites: 'Limite', metas: 'Meta' };
+    recorrencias: 'Recorrência', ocorrencias: 'Ocorrência', ativos: 'Ativo', limites: 'Limite', metas: 'Meta', assinaturas: 'Assinatura' };
 
   function listaDeTextos(arr, nome) {
     if (!Array.isArray(arr)) throw new Error('Lista de ' + nome + ' ausente ou inválida.');
@@ -4714,6 +4763,7 @@
     renderSeguranca();
     renderMvp();
     renderMetas();
+    renderAssinaturas();
     renderResumoPagina();
     if (modoSimples()) {
       renderUltimoBackup(); renderFixasMvp(); if (!nuvemOcupada) renderNuvem();
@@ -8212,7 +8262,7 @@
      fica escondido (os dados continuam no arquivo e voltam a aparecer quando o módulo for ligado).
      Para ver tudo (testes ou uso avançado): localStorage 'controle-financeiro-nivel' = 7. */
   /* Versão do app: atualize a cada entrega (o sw.js usa o mesmo número no nome do cache). */
-  var VERSAO_APP = { numero: '50', data: '2026-11-30', novidade: 'nova página Resumo do mês: faturas, contas e entradas do mês com o que já foi pago e o que falta' };
+  var VERSAO_APP = { numero: '51', data: '2026-12-13', novidade: 'nova aba Assinaturas: liste o que pensa em cancelar e veja quanto economiza' };
   var CHAVE_VERSAO_VISTA = 'controle-financeiro-versao-vista';
   function textoVersao() { return 'Versão ' + VERSAO_APP.numero + ' · atualizada em ' + dataBR(VERSAO_APP.data) + '.'; }
   /* Procurar atualização: confere se há internet, apaga só a cópia do app (código e ícones; os dados
@@ -8291,7 +8341,7 @@
     if (modoSimples()) {
       // Ordem do menu no modo simples: o dia a dia primeiro.
       var depois = $('tabLanc');
-      ['tabResumo', 'tabRec', 'tabCartoes', 'tabMetas'].forEach(function (id) { var t = $(id); if (t && depois && t.parentNode === depois.parentNode) { depois.after(t); depois = t; } });
+      ['tabResumo', 'tabRec', 'tabCartoes', 'tabMetas', 'tabAssin'].forEach(function (id) { var t = $(id); if (t && depois && t.parentNode === depois.parentNode) { depois.after(t); depois = t; } });
     }
     var grupo = null, visiveis = 0;
     Array.prototype.forEach.call(document.querySelectorAll('.lateral .abas > *'), function (n) {
@@ -8439,7 +8489,7 @@
   /* Ícones do menu lateral (só visual: o texto do botão continua o mesmo). */
   var ICONES_ABA = { abaHoje: 'home', abaLanc: 'list', abaRec: 'repeat', abaCartoes: 'card', abaListas: 'sliders', abaSeguranca: 'lock',
     abaObr: 'clock', abaOrc: 'gauge', abaContas: 'landmark', abaLimites: 'shield', abaDash: 'pie', abaTend: 'trending', abaPessoas: 'users',
-    abaCadContas: 'banknote', abaGuia: 'book-open', abaMetas: 'target', abaResumo: 'receipt' };
+    abaCadContas: 'banknote', abaGuia: 'book-open', abaMetas: 'target', abaResumo: 'receipt', abaAssin: 'scissors' };
   function iconesLateral() {
     Array.prototype.forEach.call(document.querySelectorAll('.lateral .aba[data-aba]'), function (b) {
       var n = ICONES_ABA[b.getAttribute('data-aba')];
@@ -9143,6 +9193,187 @@
     if (c) { c.scrollIntoView({ block: 'center' }); c.classList.add('destacado'); setTimeout(function () { c.classList.remove('destacado'); }, 1600); }
   }
 
+
+  /* ---------- Assinaturas para cancelar ----------
+     Lista à parte do que a pessoa paga e talvez não precise mais. Cada item tem uma situação:
+     avaliar (ainda decidindo) → cancelar (decidiu) → cancelada; ou manter. Pode estar ligado a uma conta fixa:
+     ao marcar “Já cancelei”, o app oferece pausar a fixa para ela sair da previsão. Não mexe nos lançamentos. */
+  var SITUACOES_ASSIN = { cancelar: 'Vou cancelar', avaliar: 'Ainda decidindo', cancelada: 'Já cancelei', manter: 'Vou manter' };
+  function assinPorId(id) { return estado.assinaturas.filter(function (a) { return a.id === id; })[0] || null; }
+  function mensalAssin(a) { return Math.round(centavos(a.valor) / (a.periodo === 'anual' ? 12 : 1)); }
+  function valorTxtAssin(a) { return a.periodo === 'anual' ? moeda(a.valor) + '/ano (≈ ' + moeda(mensalAssin(a) / 100) + '/mês)' : moeda(a.valor) + '/mês'; }
+  function fixasSugeridasAssin() {
+    var ja = {};
+    estado.assinaturas.forEach(function (a) { if (a.regraId) ja[a.regraId] = true; ja['n:' + normalizar(a.nome)] = true; });
+    return estado.recorrencias.filter(function (r) { return r.ativo && r.tipo === 'despesa' && !ja[r.id] && !ja['n:' + normalizar(r.descricao)]; })
+      .sort(function (a, b) { return a.descricao < b.descricao ? -1 : 1; });
+  }
+  function valorDaFixa(r) {
+    var est = infoEstimativa(r), v = est.valor !== null ? est.valor : r.valorEsperado;
+    if (v === null || v === undefined) return { valor: null, periodo: 'mensal' };
+    var meses = FREQUENCIAS[r.frequencia] ? FREQUENCIAS[r.frequencia][1] : 1;
+    if (meses === 12) return { valor: v, periodo: 'anual' };
+    return { valor: meses > 1 ? dinheiro(v / meses) : v, periodo: 'mensal' };
+  }
+  function renderAssinaturas() {
+    var lista = $('assinLista'), res = $('assinResumo'), sug = $('assinSugestoes'), atalho = $('fixasAssinAtalho');
+    if (!lista) return;
+    var tot = { cancelar: 0, avaliar: 0, cancelada: 0, manter: 0 }, qt = { cancelar: 0, avaliar: 0, cancelada: 0, manter: 0 };
+    estado.assinaturas.forEach(function (a) { tot[a.situacao] += mensalAssin(a); qt[a.situacao]++; });
+    // atalho na aba Fixas
+    if (atalho) {
+      var abertos = qt.cancelar + qt.avaliar;
+      atalho.replaceChildren(el('span', null, ico('scissors'), abertos ? ' ' + plural(abertos, 'assinatura', 'assinaturas') + ' na lista para cancelar · até ' + moeda((tot.cancelar + tot.avaliar) / 100) + '/mês'
+        : ' Pensando em cortar alguma assinatura? Faça sua lista.'), el('button', { type: 'button', class: 'btn link', 'data-ir-aba': 'abaAssin' }, abertos ? 'Ver lista' : 'Abrir lista'));
+    }
+    // resumo
+    res.hidden = !estado.assinaturas.length;
+    res.replaceChildren.apply(res, [
+      el('div', null, 'Se cancelar o que decidiu: ', el('b', { class: 'v-receita' }, moeda(tot.cancelar / 100) + '/mês'), el('span', { class: 'uso' }, ' · ' + moeda(tot.cancelar * 12 / 100) + ' por ano')),
+      qt.avaliar ? el('div', null, 'Ainda decidindo: ', el('b', null, moeda(tot.avaliar / 100) + '/mês')) : null,
+      qt.cancelada ? el('div', null, 'Já economizando: ', el('b', { class: 'v-receita' }, moeda(tot.cancelada / 100) + '/mês'), el('span', { class: 'uso' }, ' · ' + moeda(tot.cancelada * 12 / 100) + ' por ano')) : null].filter(Boolean));
+    // sugestões das contas fixas
+    var sf = moduloAtivo('recorrencias') ? fixasSugeridasAssin() : [];
+    sug.hidden = !sf.length;
+    sug.replaceChildren();
+    if (sf.length) sug.append(el('p', { class: 'uso' }, 'Das suas contas fixas — toque para pôr na lista:'),
+      el('div', { class: 'assin-chips' }, sf.map(function (r) {
+        var v = valorDaFixa(r);
+        return el('button', { type: 'button', class: 'chip-cat', 'data-assin-fixa': r.id }, '+ ' + r.descricao + (v.valor !== null ? ' · ' + moeda(v.valor) + (v.periodo === 'anual' ? '/ano' : '') : ''));
+      })));
+    lista.replaceChildren();
+    if (!estado.assinaturas.length) {
+      lista.append(el('div', { class: 'fat-vazio' }, el('p', null, 'Nenhum item ainda. Liste aqui o que você paga e talvez não precise mais: streaming, apps, academia, clube de assinatura, seguro do celular…'),
+        el('button', { type: 'button', class: 'btn primario', 'data-assin-acao': 'nova' }, '+ Adicionar à lista')));
+      return;
+    }
+    var hoje = hojeISO();
+    ['cancelar', 'avaliar', 'cancelada', 'manter'].forEach(function (s) {
+      var itens = estado.assinaturas.filter(function (a) { return a.situacao === s; }).sort(function (a, b) {
+        return ((a.prazo || '9999') < (b.prazo || '9999') ? -1 : (a.prazo || '9999') > (b.prazo || '9999') ? 1 : 0) || (mensalAssin(b) - mensalAssin(a));
+      });
+      if (!itens.length) return;
+      var ul = el('ul', { class: 'assin-lista' });
+      itens.forEach(function (a) {
+        var r = a.regraId ? recorrenciaPorId(a.regraId) : null;
+        var det = [];
+        if (a.situacao === 'cancelada' && a.canceladaEm) det.push('cancelada em ' + dataBR(a.canceladaEm));
+        else if (a.prazo) det.push((a.prazo < hoje ? 'prazo passou: ' : 'cancelar até ') + dataBR(a.prazo));
+        if (r) det.push('conta fixa' + (r.ativo ? '' : ' pausada'));
+        var acoes = el('span', { class: 'assin-acoes' });
+        var bt = function (txt, acao, prim) { return el('button', { type: 'button', class: 'btn pequeno' + (prim ? ' primario' : ''), 'data-assin-acao': acao, 'data-id': a.id }, txt); };
+        if (s === 'avaliar') acoes.append(bt('Vou cancelar', 'cancelar', true), bt('Manter', 'manter'));
+        else if (s === 'cancelar') acoes.append(bt('Já cancelei', 'cancelada', true), bt('Repensar', 'avaliar'));
+        else if (s === 'cancelada') acoes.append(bt('Desfazer', 'cancelar'));
+        else acoes.append(bt('Repensar', 'avaliar'));
+        acoes.append(el('button', { type: 'button', class: 'btn link', 'data-assin-acao': 'editar', 'data-id': a.id }, 'Editar'),
+          el('button', { type: 'button', class: 'btn link perigo-txt', 'data-assin-acao': 'excluir', 'data-id': a.id, 'aria-label': 'Excluir ' + a.nome }, 'Excluir'));
+        ul.append(el('li', { class: 'assin-item s-' + s, 'data-assin': a.id },
+          el('div', { class: 'assin-topo' }, el('b', { class: 'assin-nome' }, a.nome), el('span', { class: 'assin-valor' }, valorTxtAssin(a))),
+          det.length ? el('div', { class: 'uso' + (a.prazo && a.prazo < hoje && s !== 'cancelada' && s !== 'manter' ? ' assin-atraso' : '') }, det.join(' · ')) : null,
+          a.obs ? el('div', { class: 'assin-obs' }, '📝 ' + a.obs) : null,
+          acoes));
+      });
+      var sub = s === 'manter' ? '' : moeda(tot[s] / 100) + '/mês';
+      lista.append(el('details', { class: 'assin-grupo g-' + s, open: s === 'manter' ? null : '' },
+        el('summary', null, el('span', null, SITUACOES_ASSIN[s], el('small', null, ' (' + itens.length + ')')), el('b', null, sub)), ul));
+    });
+  }
+  function formAssin(id, preRegra) {
+    var a = id ? assinPorId(id) : null;
+    var fixas = moduloAtivo('recorrencias') ? estado.recorrencias.filter(function (r) { return r.tipo === 'despesa' && (r.ativo || (a && a.regraId === r.id)); }) : [];
+    var pre = preRegra ? recorrenciaPorId(preRegra) : null, pv = pre ? valorDaFixa(pre) : null;
+    abrirGen(a ? 'Editar item' : 'Adicionar à lista', [
+      fixas.length ? { id: 'regra', rotulo: 'É uma conta fixa? (opcional)', tipo: 'select', largo: true, valor: a ? a.regraId : (pre ? pre.id : ''),
+        opcoes: [['', 'Não / não está nas contas fixas']].concat(fixas.map(function (r) { return [r.id, r.descricao + (r.ativo ? '' : ' (pausada)')]; })),
+        ajuda: 'Ligando a uma conta fixa, ao marcar “Já cancelei” o app oferece parar de lançá-la.' } : null,
+      { id: 'nome', rotulo: 'Nome', obrig: true, largo: true, max: 60, valor: a ? a.nome : (pre ? pre.descricao : ''), placeholder: 'Ex.: Netflix, Academia, Spotify' },
+      { id: 'valor', rotulo: 'Valor (R$)', tipo: 'valor', obrig: true, valor: a ? formatarValorCampo(a.valor) : (pv && pv.valor !== null ? formatarValorCampo(pv.valor) : ''), placeholder: '0,00' },
+      { id: 'periodo', rotulo: 'Cobrança', tipo: 'select', valor: a ? a.periodo : (pv ? pv.periodo : 'mensal'), opcoes: [['mensal', 'Por mês'], ['anual', 'Por ano']] },
+      { id: 'situacao', rotulo: 'Situação', tipo: 'select', valor: a ? a.situacao : 'avaliar', opcoes: [['avaliar', 'Ainda decidindo'], ['cancelar', 'Vou cancelar'], ['cancelada', 'Já cancelei'], ['manter', 'Vou manter']] },
+      { id: 'prazo', rotulo: 'Cancelar até (opcional)', tipo: 'date', valor: a ? a.prazo : '', ajuda: 'Ex.: antes da próxima cobrança ou da renovação anual.' },
+      { id: 'obs', rotulo: 'Observação (opcional)', largo: true, max: 120, valor: a ? a.obs : '', placeholder: 'Ex.: quase não uso; cancelar pelo app; multa se sair antes de março' }
+    ].filter(Boolean), function (v) {
+      var val = parseValor(v.valor);
+      var r = validarAssinatura({ id: a ? a.id : undefined, nome: v.nome, valor: val, periodo: v.periodo, regraId: v.regra || '', situacao: v.situacao,
+        prazo: v.prazo, obs: v.obs, criadoEm: a ? a.criadoEm : undefined, canceladaEm: v.situacao === 'cancelada' ? (a && a.canceladaEm ? a.canceladaEm : hojeISO()) : '' });
+      var er = erros(r);
+      var dup = estado.assinaturas.some(function (x) { return x.id !== r.limpo.id && normalizar(x.nome) === normalizar(r.limpo.nome); });
+      if (dup) er.push('“' + r.limpo.nome + '” já está na lista.');
+      if (er.length) return er;
+      var virouCancelada = r.limpo.situacao === 'cancelada' && (!a || a.situacao !== 'cancelada');
+      if (a) estado.assinaturas[estado.assinaturas.indexOf(a)] = r.limpo; else estado.assinaturas.push(r.limpo);
+      marcarAlterado(); render();
+      avisar(a ? 'Item atualizado.' : '“' + r.limpo.nome + '” entrou na lista.', 'sucesso');
+      if (virouCancelada) setTimeout(function () { oferecerPausarFixa(r.limpo); }, 350);
+      return [];
+    }, a ? 'Salvar' : 'Adicionar');
+    var sel = $('g_regra');
+    if (sel) sel.addEventListener('change', function () {
+      var rf = recorrenciaPorId(sel.value); if (!rf) return;
+      var p = valorDaFixa(rf);
+      if (!$('g_nome').value.trim() || !a) $('g_nome').value = rf.descricao;
+      if (p.valor !== null) $('g_valor').value = formatarValorCampo(p.valor);
+      $('g_periodo').value = p.periodo;
+    });
+  }
+  function oferecerPausarFixa(a) {
+    var r = a.regraId ? recorrenciaPorId(a.regraId) : null;
+    if (!r || !r.ativo) return;
+    confirmar('Parar a conta fixa?', ['Você cancelou “' + a.nome + '”. Quer parar também a conta fixa “' + r.descricao + '”?',
+      'Ela deixa de ser lançada e sai da previsão dos próximos meses. O que já foi lançado continua igual.'], 'Parar conta fixa').then(function (ok) {
+      if (!ok) return;
+      var foto = fotografia();
+      r.ativo = false;
+      marcarAlterado(); render();
+      avisar('Conta fixa “' + r.descricao + '” parada.', 'sucesso', desfazerPara(foto));
+    });
+  }
+  function mudarSituacaoAssin(id, s) {
+    var a = assinPorId(id); if (!a || !SITUACOES_ASSIN[s]) return;
+    var foto = fotografia();
+    a.situacao = s; a.canceladaEm = s === 'cancelada' ? hojeISO() : '';
+    marcarAlterado(); render();
+    if (s === 'cancelada') {
+      avisar('Boa! Economia de ' + moeda(mensalAssin(a) / 100) + ' por mês.', 'sucesso', desfazerPara(foto));
+      oferecerPausarFixa(a);
+    } else avisar('“' + a.nome + '”: ' + SITUACOES_ASSIN[s].toLowerCase() + '.', 'sucesso', desfazerPara(foto));
+  }
+  function excluirAssin(id) {
+    var a = assinPorId(id); if (!a) return;
+    confirmar('Excluir da lista', ['Tirar “' + a.nome + '” da lista?', 'Suas contas fixas e lançamentos não mudam.'], 'Excluir').then(function (ok) {
+      if (!ok) return;
+      var foto = fotografia();
+      estado.assinaturas = estado.assinaturas.filter(function (x) { return x.id !== id; });
+      marcarAlterado(); render();
+      avisar('Item excluído.', 'sucesso', desfazerPara(foto));
+    });
+  }
+  function adicionarDaFixa(regraId) {
+    var r = recorrenciaPorId(regraId); if (!r) return;
+    var p = valorDaFixa(r);
+    if (p.valor === null) { formAssin(null, regraId); return; }
+    var rv = validarAssinatura({ nome: r.descricao, valor: p.valor, periodo: p.periodo, regraId: r.id, situacao: 'avaliar' });
+    if (!rv.ok) { formAssin(null, regraId); return; }
+    estado.assinaturas.push(rv.limpo);
+    marcarAlterado(); render();
+    avisar('“' + r.descricao + '” entrou na lista em “Ainda decidindo”.', 'sucesso');
+  }
+  function ligarEventosAssin() {
+    $('abaAssin').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-assin-acao]');
+      if (b) {
+        var ac = b.getAttribute('data-assin-acao'), id = b.getAttribute('data-id');
+        if (ac === 'nova') formAssin(null);
+        else if (ac === 'editar') formAssin(id);
+        else if (ac === 'excluir') excluirAssin(id);
+        else mudarSituacaoAssin(id, ac);
+        return;
+      }
+      var f = e.target.closest('[data-assin-fixa]');
+      if (f) adicionarDaFixa(f.getAttribute('data-assin-fixa'));
+    });
+  }
 
   /* ---------- Orçamento por categoria (modo simples) ----------
      Usa os mesmos limites do modo completo (estado.orcamentos: categoria → R$ por mês). O gasto é o mesmo
@@ -12241,6 +12472,7 @@
   ligarEventosMvp3();
   ligarEventosMetas();
   ligarEventosResumo();
+  ligarEventosAssin();
   ligarCoresCartao();
   ligarOrcSimples();
   ligarCamposMoeda();
